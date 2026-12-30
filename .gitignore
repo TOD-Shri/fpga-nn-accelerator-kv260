@@ -1,0 +1,49 @@
+# Vivado build artifacts & generated outputs
+*.jou
+*.log
+*.pb
+*.str
+*.wdb
+*.dcp
+*.bit
+*.bit.bin
+*.dtbo
+*.xsa
+*.ltx
+.Xil/
+vivado/NN_KV260_proj/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Datasets & large binary weights
+mnist_test_data/
+data/
+*.onnx
+*.gz
+*.tar.gz
+*.zip
+*.mp4
+*.webm
+
+# Certificates & local secrets
+*.pem
+*.key
+.env
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.bak*

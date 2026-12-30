@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="320" viewBox="0 0 780 320" font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="780" height="320" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="390" y="32" text-anchor="middle" fill="#e6edf3" font-size="16" font-weight="700">AMD Kria KV260 (xck26) Post-Route Resource Utilization &amp; Power</text>
+<text x="200" y="64" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="600">PL Resource Utilization (Vivado 2026.1)</text>
+<text x="585" y="64" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="600">Power Breakdown (Watts)</text>
+<line x1="400" y1="54" x2="400" y2="275" stroke="#21262d" stroke-width="1"/>
+<text x="95" y="99" text-anchor="end" fill="#c9d1d9" font-size="11.5" font-weight="600">Block RAM</text>
+<rect x="105" y="86" width="210" height="16" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+<rect x="105" y="86" width="166.2" height="16" rx="4" fill="#3fb950"/>
+<text x="323" y="98.5" fill="#e6edf3" font-size="11" font-weight="700">19.79%</text>
+<text x="105" y="112" fill="#6e7681" font-size="8.8">28.5 / 144 tiles (26 RAMB36, 5 RAMB18)</text>
+<text x="95" y="131" text-anchor="end" fill="#c9d1d9" font-size="11.5" font-weight="600">CLB LUTs</text>
+<rect x="105" y="118" width="210" height="16" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+<rect x="105" y="118" width="82.7" height="16" rx="4" fill="#58a6ff"/>
+<text x="323" y="130.5" fill="#e6edf3" font-size="11" font-weight="700">9.84%</text>
+<text x="105" y="144" fill="#6e7681" font-size="8.8">11,519 / 117,120</text>
+<text x="95" y="163" text-anchor="end" fill="#c9d1d9" font-size="11.5" font-weight="600">CLB FFs</text>
+<rect x="105" y="150" width="210" height="16" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+<rect x="105" y="150" width="44.9" height="16" rx="4" fill="#a371f7"/>
+<text x="323" y="162.5" fill="#e6edf3" font-size="11" font-weight="700">5.34%</text>
+<text x="105" y="176" fill="#6e7681" font-size="8.8">12,505 / 234,240</text>
+<text x="95" y="195" text-anchor="end" fill="#c9d1d9" font-size="11.5" font-weight="600">CARRY8</text>
+<rect x="105" y="182" width="210" height="16" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+<rect x="105" y="182" width="22.9" height="16" rx="4" fill="#d29922"/>
+<text x="323" y="194.5" fill="#e6edf3" font-size="11" font-weight="700">2.73%</text>
+<text x="105" y="208" fill="#6e7681" font-size="8.8">399 / 14,640</text>
+<text x="95" y="227" text-anchor="end" fill="#c9d1d9" font-size="11.5" font-weight="600">DSP48E2</text>
+<rect x="105" y="214" width="210" height="16" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+<rect x="105" y="214" width="2.5" height="16" rx="4" fill="#f85149"/>
+<text x="323" y="226.5" fill="#e6edf3" font-size="11" font-weight="700">0.08%</text>
+<text x="105" y="240" fill="#6e7681" font-size="8.8">1 / 1,248</text>
+<text x="95" y="259" text-anchor="end" fill="#c9d1d9" font-size="11.5" font-weight="600">URAM</text>
+<rect x="105" y="246" width="210" height="16" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+<text x="323" y="258.5" fill="#e6edf3" font-size="11" font-weight="700">0.00%</text>
+<text x="105" y="272" fill="#6e7681" font-size="8.8">0 / 64</text>
+<text x="425" y="85" fill="#c9d1d9" font-size="10.8" font-weight="600">INA260 Measured Board</text>
+<rect x="425" y="90" width="290" height="15" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+<rect x="425" y="90" width="241.6" height="15" rx="4" fill="#3fb950"/>
+<text x="723" y="101.5" fill="#e6edf3" font-size="10.5" font-weight="700">3.333W</text>
+<text x="425" y="115" fill="#6e7681" font-size="8.8">3.333 W  (n=10k active inference, 33.3°C)</text>
+<text x="425" y="123" fill="#c9d1d9" font-size="10.8" font-weight="600">Vivado Est. Total On-Chip</text>
+<rect x="425" y="128" width="290" height="15" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+<rect x="425" y="128" width="197.6" height="15" rx="4" fill="#58a6ff"/>
+<text x="723" y="139.5" fill="#e6edf3" font-size="10.5" font-weight="700">2.725W</text>
+<text x="425" y="153" fill="#6e7681" font-size="8.8">2.725 W  (PS8 + PL, 31.3°C Tj)</text>
+<text x="425" y="161" fill="#c9d1d9" font-size="10.8" font-weight="600">PS8 (ARM Cortex-A53)</text>
+<rect x="425" y="166" width="290" height="15" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+<rect x="425" y="166" width="174.9" height="15" rx="4" fill="#a371f7"/>
+<text x="723" y="177.5" fill="#e6edf3" font-size="10.5" font-weight="700">2.413W</text>
+<text x="425" y="191" fill="#6e7681" font-size="8.8">2.413 W  (88.6% of on-chip est.)</text>
+<text x="425" y="199" fill="#c9d1d9" font-size="10.8" font-weight="600">PL Static Leakage</text>
+<rect x="425" y="204" width="290" height="15" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+<rect x="425" y="204" width="21.8" height="15" rx="4" fill="#d29922"/>
+<text x="723" y="215.5" fill="#e6edf3" font-size="10.5" font-weight="700">0.301W</text>
+<text x="425" y="229" fill="#6e7681" font-size="8.8">0.301 W  (11.0% of on-chip est.)</text>
+<text x="425" y="237" fill="#c9d1d9" font-size="10.8" font-weight="600">PL Dynamic (NN Core)</text>
+<rect x="425" y="242" width="290" height="15" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+<rect x="425" y="242" width="2.5" height="15" rx="4" fill="#f0883e"/>
+<text x="723" y="253.5" fill="#e6edf3" font-size="10.5" font-weight="700">0.011W</text>
+<text x="425" y="267" fill="#6e7681" font-size="8.8">0.011 W  (0.4% — clk/CLB/sig/BRAM)</text>
+<text x="390" y="308" text-anchor="middle" fill="#6e7681" font-size="9.8">Sources: results/vivado_reports/design_1_wrapper_{utilization_placed,power_routed}.rpt &amp; results/benchmark_results.json  |  Timing @ 25 MHz: WNS +28.151 ns, WHS +0.008 ns</text>
+</svg>

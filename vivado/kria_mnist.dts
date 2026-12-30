@@ -1,0 +1,28 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target = <&fpga_full>;
+        overlay0: __overlay__ {
+            #address-cells = <2>;
+            #size-cells = <2>;
+            firmware-name = "kria_mnist.bit.bin";
+            resets = <&zynqmp_reset 116>;
+        };
+    };
+
+    fragment@1 {
+        target = <&amba>;
+        overlay1: __overlay__ {
+            #address-cells = <2>;
+            #size-cells = <2>;
+
+            mnist_accel@80000000 {
+                compatible = "generic-uio";
+                status = "okay";
+                reg = <0x0 0x80000000 0x0 0x1000>;
+            };
+        };
+    };
+};

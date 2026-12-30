@@ -1,0 +1,1 @@
+all: { [destination_device = pl] kria_mnist.bit }
