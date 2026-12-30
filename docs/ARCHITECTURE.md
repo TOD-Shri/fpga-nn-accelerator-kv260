@@ -2,6 +2,10 @@
 
 This document details the RTL microarchitecture, fixed-point quantization arithmetic, AXI4-Lite register map, and cycle-accurate latency model of the **784 → 128 → 64 → 10** neural network accelerator implemented on the **AMD Xilinx Kria KV260** (`xck26-sfvc784-2LV-c`).
 
+<p align="center">
+  <img src="images/kv260_accelerator_architecture.svg" alt="Verified AMD Kria KV260 Quantized MLP Accelerator Architecture" width="960">
+</p>
+
 ## 1. Network Topology & Parameter Footprint
 
 | Layer | Dimensions | Weights | Biases | Activation / Scaling | BRAM IP Mapping |
@@ -76,7 +80,7 @@ Each neuron executes:
 | `789` | `0xC54` | RO | `debug_pix100` | Loopback probe for `pixel_mem[100]` |
 | `790` | `0xC58` | RO | `start_pulse_count` | Cumulative `nn_start` pulses |
 | `791`, `808` | `0xC5C`, `0xCA0` | RO | `last_write_addr` | Last captured AXI write address (`[11:0]`) |
-| `792`, `812` | `0xC60`, `0xCA8` | RO | `last_write_data` | Last captured AXI write data (`[31:0]`) |
+| `792`, `812` | `0xC60`, `0xCB0` | RO | `last_write_data` | Last captured AXI write data (`[31:0]`) |
 | `793`, `804` | `0xC64`, `0xC90` | RO | `write_count` | Cumulative committed AXI writes |
 
 *Alias offsets (`796`, `800`, `804`, `808`, `812`) were retained during 128-bit bus-lane debug probing to observe alignment across `ADDR[3:2]` boundaries.*

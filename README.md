@@ -16,7 +16,7 @@ Silicon-verified **int8-quantized 784 → 128 → 64 → 10 MLP accelerator** wr
 ## Architecture Overview
 
 <p align="center">
-  <img src="docs/images/internal_accelerator_architecture.png" alt="Internal Architecture of NN_top AXI4-Lite Quantized Neural Network Accelerator" width="880">
+  <img src="docs/images/kv260_accelerator_architecture.svg" alt="Verified AMD Kria KV260 Quantized MLP Accelerator Architecture (design_1_wrapper / NN_top / NN)" width="960">
 </p>
 
 | Component | Details |

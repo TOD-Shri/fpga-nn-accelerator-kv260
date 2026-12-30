@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="932" viewBox="0 0 1320 932" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#58a6ff"/></marker>
+  <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#3fb950"/></marker>
+  <marker id="arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#f0883e"/></marker>
+  <marker id="arrGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d29922"/></marker>
+  <marker id="arrPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#bc8cff"/></marker>
+  <marker id="arrCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#39c5cf"/></marker>
+  <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8b949e"/></marker>
+  <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#161b22"/><stop offset="100%" stop-color="#0d1117"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="1320" height="932" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
+<rect x="1" y="1" width="1318" height="70" rx="11" fill="url(#hdrGrad)" stroke="none" stroke-width="0"/>
+<line x1="1" y1="71" x2="1319" y2="71" stroke="#21262d" stroke-width="1.2"/>
+<text x="660.0" y="34" text-anchor="middle" fill="#f0f6fc" font-size="20" font-weight="700" >AMD Kria KV260 — Quantized MLP Hardware Accelerator Architecture</text>
+<text x="660.0" y="57" text-anchor="middle" fill="#8b949e" font-size="12" font-weight="500" >Verified RTL &amp; Block Design (design_1_wrapper)  |  784 → 128 → 64 → 10  |  109,386 Parameters  |  xck26-sfvc784-2LV-c</text>
+<rect x="28" y="82" width="1264" height="100" rx="10" fill="#11161d" stroke="#21262d" stroke-width="1.0"/>
+<text x="46" y="95" text-anchor="start" fill="#6e7681" font-size="9.2" font-weight="700" >VIVADO BLOCK DESIGN CONTEXT  (design_1.bd)</text>
+<rect x="44" y="102" width="330" height="62" rx="8" fill="#1c172b" stroke="#8957e5" stroke-width="1.6"/>
+<text x="209" y="124" text-anchor="middle" fill="#d2a8ff" font-size="13" font-weight="700" >zynq_ultra_ps_e_0  (Hard PS)</text>
+<text x="209" y="142" text-anchor="middle" fill="#c9d1d9" font-size="10.3" font-weight="400" >Quad Cortex-A53  ·  Ubuntu 22.04  ·  xmutil + /dev/uio4</text>
+<text x="209" y="156" text-anchor="middle" fill="#8b949e" font-size="9.3" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">M_AXI_HPM0_LPD (128-bit)  ·  pl_clk0 / pl_resetn0</text>
+<line x1="374" y1="133" x2="494" y2="133" stroke="#bc8cff" stroke-width="2.6" marker-start="url(#arrPurple)" marker-end="url(#arrPurple)"/>
+<text x="434" y="123" text-anchor="middle" fill="#d2a8ff" font-size="9.6" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">128-bit AXI4</text>
+<text x="434" y="147" text-anchor="middle" fill="#8b949e" font-size="9.0" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0x8000_0000 (4K)</text>
+<rect x="496" y="102" width="326" height="62" rx="8" fill="#162030" stroke="#388bfd" stroke-width="1.6"/>
+<text x="659" y="124" text-anchor="middle" fill="#79c0ff" font-size="13" font-weight="700" >axi_smc  (AXI SmartConnect)</text>
+<text x="659" y="142" text-anchor="middle" fill="#c9d1d9" font-size="10.2" font-weight="400" >128-bit → 32-bit Dynamic Downsizer (sc_dwidth_conv)</text>
+<text x="659" y="156" text-anchor="middle" fill="#58a6ff" font-size="9.3" font-weight="400" >Steers all 4 ADDR[3:2] byte lanes (fix for dropped writes)</text>
+<rect x="918" y="102" width="354" height="62" rx="8" fill="#142228" stroke="#39c5cf" stroke-width="1.5"/>
+<text x="1095" y="124" text-anchor="middle" fill="#76e3ea" font-size="12.6" font-weight="700" >rst_ps8_0_99M  (Processor System Reset)</text>
+<text x="1095" y="142" text-anchor="middle" fill="#c9d1d9" font-size="10.0" font-weight="400" >Synced active-low peripheral_aresetn → S_AXI_ARESETN</text>
+<text x="1095" y="156" text-anchor="middle" fill="#8b949e" font-size="9.0" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">pl_clk0 → S_AXI_ACLK (constraint 25 MHz; live ~100 MHz)</text>
+<path d="M 374 114 L 392 114 L 392 94 L 1095 94 L 1095 102" fill="none" stroke="#39c5cf" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrCyan)"/>
+<text x="750" y="91" text-anchor="middle" fill="#76e3ea" font-size="8.0" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">pl_clk0 / pl_resetn0</text>
+<path d="M 659 164 L 659 198 L 166 198 L 166 272" fill="none" stroke="#58a6ff" stroke-width="2.4" marker-start="url(#arrBlue)" marker-end="url(#arrBlue)"/>
+<rect x="330" y="189" width="190" height="18" rx="4" fill="#0d1117" stroke="#388bfd" stroke-width="0.9"/>
+<text x="425" y="201" text-anchor="middle" fill="#79c0ff" font-size="9.2" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">M00_AXI: 32-bit AXI4-Lite</text>
+<path d="M 1095 164 L 1095 238" fill="none" stroke="#39c5cf" stroke-width="1.7" stroke-dasharray="4,3" marker-end="url(#arrCyan)"/>
+<rect x="1015" y="190" width="160" height="18" rx="4" fill="#0d1117" stroke="#39c5cf" stroke-width="0.9"/>
+<text x="1095" y="202" text-anchor="middle" fill="#76e3ea" font-size="9.0" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">S_AXI_ACLK / ARESETN</text>
+<rect x="28" y="238" width="1264" height="624" rx="12" fill="#0f141b" stroke="#388bfd" stroke-width="2.0" stroke-dasharray="7,4"/>
+<rect x="46" y="227" width="476" height="22" rx="5" fill="#0d1117" stroke="#388bfd" stroke-width="1.1"/>
+<text x="284" y="242" text-anchor="middle" fill="#79c0ff" font-size="11.2" font-weight="700" >NN_top_0  (rtl/NN_top.v  —  AXI4-Lite Slave Wrapper @ 0x8000_0000)</text>
+<rect x="48" y="272" width="236" height="300" rx="9" fill="#121d2d" stroke="#58a6ff" stroke-width="1.6"/>
+<rect x="48" y="272" width="236" height="32" rx="8" fill="#1a2b45" stroke="none" stroke-width="0"/>
+<line x1="48" y1="304" x2="284" y2="304" stroke="#388bfd" stroke-width="1.1"/>
+<text x="166.0" y="293" text-anchor="middle" fill="#a5d6ff" font-size="12.4" font-weight="700" >AXI4-Lite Slave Interface</text>
+<text x="60" y="328" text-anchor="start" fill="#6e7681" font-size="8.9" font-weight="700" >CLK/RST</text>
+<text x="112" y="328" text-anchor="start" fill="#76e3ea" font-size="8.9" font-weight="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">S_AXI_ACLK, S_AXI_ARESETN</text>
+<text x="60" y="352" text-anchor="start" fill="#6e7681" font-size="8.9" font-weight="700" >AW Ch.</text>
+<text x="112" y="352" text-anchor="start" fill="#79c0ff" font-size="8.9" font-weight="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AWADDR[11:0], AWVALID/READY</text>
+<text x="60" y="376" text-anchor="start" fill="#6e7681" font-size="8.9" font-weight="700" >W Ch.</text>
+<text x="112" y="376" text-anchor="start" fill="#79c0ff" font-size="8.9" font-weight="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">WDATA[31:0], WSTRB[3:0]</text>
+<text x="112" y="400" text-anchor="start" fill="#79c0ff" font-size="8.9" font-weight="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">WVALID, WREADY</text>
+<text x="60" y="424" text-anchor="start" fill="#6e7681" font-size="8.9" font-weight="700" >B Ch.</text>
+<text x="112" y="424" text-anchor="start" fill="#79c0ff" font-size="8.9" font-weight="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">BRESP[1:0], BVALID/READY</text>
+<text x="60" y="448" text-anchor="start" fill="#6e7681" font-size="8.9" font-weight="700" >AR Ch.</text>
+<text x="112" y="448" text-anchor="start" fill="#3fb950" font-size="8.9" font-weight="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ARADDR[11:0], ARVALID/READY</text>
+<text x="60" y="472" text-anchor="start" fill="#6e7681" font-size="8.9" font-weight="700" >R Ch.</text>
+<text x="112" y="472" text-anchor="start" fill="#3fb950" font-size="8.9" font-weight="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RDATA[31:0], RRESP[1:0]</text>
+<text x="112" y="496" text-anchor="start" fill="#3fb950" font-size="8.9" font-weight="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RVALID, RREADY</text>
+<line x1="60" y1="517" x2="272" y2="517" stroke="#21262d" stroke-width="1.0"/>
+<text x="166.0" y="535" text-anchor="middle" fill="#c9d1d9" font-size="9.6" font-weight="600" >Dual-channel write_commit FSM</text>
+<text x="166.0" y="551" text-anchor="middle" fill="#8b949e" font-size="9.0" font-weight="400" >Captures last_write_addr/data &amp;</text>
+<text x="166.0" y="564" text-anchor="middle" fill="#8b949e" font-size="9.0" font-weight="400" >write_count on every AXI write</text>
+<rect x="48" y="594" width="236" height="108" rx="9" fill="#121d2d" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="166.0" y="616" text-anchor="middle" fill="#a5d6ff" font-size="11.8" font-weight="700" >Start Pulse &amp; Done Latch</text>
+<line x1="60" y1="625" x2="272" y2="625" stroke="#263a54" stroke-width="1.0"/>
+<text x="62" y="643" text-anchor="start" fill="#c9d1d9" font-size="9.4" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">• start_request[0] ↑ → nn_start</text>
+<text x="62" y="661" text-anchor="start" fill="#3fb950" font-size="9.4" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">• nn_done → sticky done_latch</text>
+<text x="62" y="677" text-anchor="start" fill="#8b949e" font-size="8.7" font-weight="400" >  (cleared only on next nn_start)</text>
+<text x="62" y="692" text-anchor="start" fill="#8b949e" font-size="9.2" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">• start_pulse_count (32-bit RO)</text>
+<rect x="48" y="724" width="236" height="118" rx="9" fill="#102117" stroke="#3fb950" stroke-width="1.6"/>
+<text x="166.0" y="747" text-anchor="middle" fill="#7ee787" font-size="12.0" font-weight="700" >Input Pixel Buffer</text>
+<line x1="60" y1="756" x2="272" y2="756" stroke="#1f472e" stroke-width="1.0"/>
+<text x="166.0" y="776" text-anchor="middle" fill="#e6edf3" font-size="9.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">reg signed [7:0] pixel_mem[0:783]</text>
+<text x="166.0" y="794" text-anchor="middle" fill="#c9d1d9" font-size="9.4" font-weight="400" >28×28 quantized [0..127] (words 0–783)</text>
+<text x="166.0" y="811" text-anchor="middle" fill="#8b949e" font-size="8.9" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Debug taps: debug_pix0, debug_pix100</text>
+<text x="166.0" y="828" text-anchor="middle" fill="#3fb950" font-size="9.0" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Output bus: pixel_in_flat[6271:0]</text>
+<line x1="120" y1="572" x2="120" y2="594" stroke="#58a6ff" stroke-width="1.7" marker-end="url(#arrBlue)"/>
+<text x="112" y="586" text-anchor="end" fill="#79c0ff" font-size="8.3" font-weight="700" >W</text>
+<line x1="212" y1="594" x2="212" y2="572" stroke="#3fb950" stroke-width="1.7" marker-end="url(#arrGreen)"/>
+<text x="220" y="586" text-anchor="start" fill="#3fb950" font-size="8.3" font-weight="700" >R</text>
+<path d="M 48 524 L 38 524 L 38 783 L 48 783" fill="none" stroke="#58a6ff" stroke-width="1.7" marker-end="url(#arrBlue)"/>
+<text x="41" y="650" text-anchor="middle" fill="#79c0ff" font-size="8.0" font-weight="600" transform="rotate(-90 41 650)" font-family="ui-monospace, monospace">words 0..783</text>
+<rect x="318" y="272" width="954" height="430" rx="10" fill="#0c1118" stroke="#6e7681" stroke-width="1.5" stroke-dasharray="5,3"/>
+<rect x="334" y="261" width="468" height="20" rx="4" fill="#0f141b" stroke="#6e7681" stroke-width="1.0"/>
+<text x="568" y="275" text-anchor="middle" fill="#e6edf3" font-size="10.8" font-weight="700" >nn_inst  (rtl/NN.v  —  Sequential 3-Layer MLP Core, 219,381 Cycles)</text>
+<text x="795.0" y="298" text-anchor="middle" fill="#7ee787" font-size="9.8" font-weight="700" >On-Chip Block RAM ROMs  (blk_mem_gen_0..5  ·  Single_Port_ROM  ·  1-Cycle Sync Read Latency  ·  28.5 / 144 Tiles)</text>
+<rect x="338" y="310" width="224" height="86" rx="8" fill="#0f2318" stroke="#3fb950" stroke-width="1.5"/>
+<text x="450.0" y="329" text-anchor="middle" fill="#7ee787" font-size="10.1" font-weight="700" >L0 ROMs (blk_mem_gen_1, 0)</text>
+<line x1="348" y1="336" x2="552" y2="336" stroke="#1f472e" stroke-width="0.9"/>
+<text x="450.0" y="353" text-anchor="middle" fill="#e6edf3" font-size="9.1" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">W: 100,352 × 8b  [16:0]</text>
+<text x="450.0" y="369" text-anchor="middle" fill="#e6edf3" font-size="9.1" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">B: 128 × 32b  [6:0]</text>
+<text x="450.0" y="386" text-anchor="middle" fill="#8b949e" font-size="8.2" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">layer0_{weights,biases}2.coe</text>
+<rect x="636" y="310" width="200" height="86" rx="8" fill="#0f2318" stroke="#3fb950" stroke-width="1.5"/>
+<text x="736.0" y="329" text-anchor="middle" fill="#7ee787" font-size="10.1" font-weight="700" >L1 ROMs (blk_mem_gen_3, 2)</text>
+<line x1="646" y1="336" x2="826" y2="336" stroke="#1f472e" stroke-width="0.9"/>
+<text x="736.0" y="353" text-anchor="middle" fill="#e6edf3" font-size="9.1" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">W: 8,192 × 8b  [12:0]</text>
+<text x="736.0" y="369" text-anchor="middle" fill="#e6edf3" font-size="9.1" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">B: 64 × 32b  [5:0]</text>
+<text x="736.0" y="386" text-anchor="middle" fill="#8b949e" font-size="8.2" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">layer1_{weights,biases}2.coe</text>
+<rect x="912" y="310" width="188" height="86" rx="8" fill="#0f2318" stroke="#3fb950" stroke-width="1.5"/>
+<text x="1006.0" y="329" text-anchor="middle" fill="#7ee787" font-size="10.1" font-weight="700" >L2 ROMs (blk_mem_gen_5, 4)</text>
+<line x1="922" y1="336" x2="1090" y2="336" stroke="#1f472e" stroke-width="0.9"/>
+<text x="1006.0" y="353" text-anchor="middle" fill="#e6edf3" font-size="9.1" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">W: 640 × 8b  [9:0]</text>
+<text x="1006.0" y="369" text-anchor="middle" fill="#e6edf3" font-size="9.1" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">B: 10 × 32b  [3:0]</text>
+<text x="1006.0" y="386" text-anchor="middle" fill="#8b949e" font-size="8.2" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">layer2_{weights,biases}2.coe</text>
+<line x1="416" y1="436" x2="416" y2="396" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+<text x="410" y="420" text-anchor="end" fill="#79c0ff" font-size="8.1" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">addr</text>
+<line x1="468" y1="396" x2="468" y2="436" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arrGreen)"/>
+<text x="474" y="420" text-anchor="start" fill="#7ee787" font-size="8.1" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">data</text>
+<line x1="710" y1="436" x2="710" y2="396" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+<text x="704" y="420" text-anchor="end" fill="#79c0ff" font-size="8.1" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">addr</text>
+<line x1="762" y1="396" x2="762" y2="436" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arrGreen)"/>
+<text x="768" y="420" text-anchor="start" fill="#7ee787" font-size="8.1" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">data</text>
+<line x1="990" y1="436" x2="990" y2="396" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+<text x="984" y="420" text-anchor="end" fill="#79c0ff" font-size="8.1" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">addr</text>
+<line x1="1042" y1="396" x2="1042" y2="436" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arrGreen)"/>
+<text x="1048" y="420" text-anchor="start" fill="#7ee787" font-size="8.1" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">data</text>
+<rect x="338" y="436" width="196" height="154" rx="9" fill="#132136" stroke="#58a6ff" stroke-width="1.7"/>
+<rect x="338" y="436" width="196" height="28" rx="8" fill="#1c3150" stroke="none" stroke-width="0"/>
+<line x1="338" y1="464" x2="534" y2="464" stroke="#388bfd" stroke-width="1.0"/>
+<text x="436.0" y="455" text-anchor="middle" fill="#a5d6ff" font-size="11.6" font-weight="700" >FC Layer 0  (fc_layer.v)</text>
+<text x="436.0" y="484" text-anchor="middle" fill="#f0f6fc" font-size="11.0" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">784 → 128</text>
+<rect x="350" y="496" width="172" height="54" rx="6" fill="#0f1927" stroke="#388bfd" stroke-width="1.1"/>
+<text x="436.0" y="513" text-anchor="middle" fill="#79c0ff" font-size="9.1" font-weight="700" >mac_unit.v (2-stage)</text>
+<text x="436.0" y="528" text-anchor="middle" fill="#c9d1d9" font-size="8.3" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">8b×8b → 16b reg → 32b acc</text>
+<text x="436.0" y="542" text-anchor="middle" fill="#8b949e" font-size="8.3" font-weight="400" >+ 32b bias  (own FSM)</text>
+<rect x="350" y="559" width="172" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.9"/>
+<text x="436.0" y="573" text-anchor="middle" fill="#d29922" font-size="8.9" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">201,345 cycles</text>
+<line x1="534" y1="513" x2="552" y2="513" stroke="#58a6ff" stroke-width="2.0" marker-end="url(#arrBlue)"/>
+<rect x="554" y="456" width="74" height="114" rx="8" fill="#2a1b12" stroke="#f0883e" stroke-width="1.6"/>
+<text x="591.0" y="480" text-anchor="middle" fill="#ffa657" font-size="10.8" font-weight="700" >ReLU 0</text>
+<text x="591.0" y="498" text-anchor="middle" fill="#c9d1d9" font-size="8.8" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">relu.v</text>
+<line x1="562" y1="506" x2="620" y2="506" stroke="#5c341d" stroke-width="0.9"/>
+<text x="591.0" y="524" text-anchor="middle" fill="#ffd33d" font-size="10.4" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">&gt;&gt;&gt; 9</text>
+<text x="591.0" y="540" text-anchor="middle" fill="#c9d1d9" font-size="7.8" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">clip [-128,127]</text>
+<text x="591.0" y="556" text-anchor="middle" fill="#ffa657" font-size="8.6" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">128 × 8b</text>
+<line x1="628" y1="513" x2="646" y2="513" stroke="#f0883e" stroke-width="2.0" marker-end="url(#arrAmber)"/>
+<rect x="648" y="436" width="178" height="154" rx="9" fill="#132136" stroke="#58a6ff" stroke-width="1.7"/>
+<rect x="648" y="436" width="178" height="28" rx="8" fill="#1c3150" stroke="none" stroke-width="0"/>
+<line x1="648" y1="464" x2="826" y2="464" stroke="#388bfd" stroke-width="1.0"/>
+<text x="737.0" y="455" text-anchor="middle" fill="#a5d6ff" font-size="11.6" font-weight="700" >FC Layer 1  (fc_layer.v)</text>
+<text x="737.0" y="484" text-anchor="middle" fill="#f0f6fc" font-size="11.0" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">128 → 64</text>
+<rect x="660" y="496" width="154" height="54" rx="6" fill="#0f1927" stroke="#388bfd" stroke-width="1.1"/>
+<text x="737.0" y="513" text-anchor="middle" fill="#79c0ff" font-size="9.1" font-weight="700" >mac_unit.v (2-stage)</text>
+<text x="737.0" y="528" text-anchor="middle" fill="#c9d1d9" font-size="8.3" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">8b×8b → 16b reg → 32b acc</text>
+<text x="737.0" y="542" text-anchor="middle" fill="#8b949e" font-size="8.3" font-weight="400" >+ 32b bias  (own FSM)</text>
+<rect x="660" y="559" width="154" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.9"/>
+<text x="737.0" y="573" text-anchor="middle" fill="#d29922" font-size="8.9" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">16,705 cycles</text>
+<line x1="826" y1="513" x2="844" y2="513" stroke="#58a6ff" stroke-width="2.0" marker-end="url(#arrBlue)"/>
+<rect x="846" y="456" width="74" height="114" rx="8" fill="#2a1b12" stroke="#f0883e" stroke-width="1.6"/>
+<text x="883.0" y="480" text-anchor="middle" fill="#ffa657" font-size="10.8" font-weight="700" >ReLU 1</text>
+<text x="883.0" y="498" text-anchor="middle" fill="#c9d1d9" font-size="8.8" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">relu.v</text>
+<line x1="854" y1="506" x2="912" y2="506" stroke="#5c341d" stroke-width="0.9"/>
+<text x="883.0" y="524" text-anchor="middle" fill="#ffd33d" font-size="10.4" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">&gt;&gt;&gt; 8</text>
+<text x="883.0" y="540" text-anchor="middle" fill="#c9d1d9" font-size="7.8" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">clip [-128,127]</text>
+<text x="883.0" y="556" text-anchor="middle" fill="#ffa657" font-size="8.6" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">64 × 8b</text>
+<line x1="920" y1="513" x2="938" y2="513" stroke="#f0883e" stroke-width="2.0" marker-end="url(#arrAmber)"/>
+<rect x="940" y="436" width="156" height="154" rx="9" fill="#132136" stroke="#58a6ff" stroke-width="1.7"/>
+<rect x="940" y="436" width="156" height="28" rx="8" fill="#1c3150" stroke="none" stroke-width="0"/>
+<line x1="940" y1="464" x2="1096" y2="464" stroke="#388bfd" stroke-width="1.0"/>
+<text x="1018.0" y="455" text-anchor="middle" fill="#a5d6ff" font-size="11.6" font-weight="700" >FC Layer 2  (fc_layer.v)</text>
+<text x="1018.0" y="484" text-anchor="middle" fill="#f0f6fc" font-size="11.0" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">64 → 10</text>
+<rect x="952" y="496" width="132" height="54" rx="6" fill="#0f1927" stroke="#388bfd" stroke-width="1.1"/>
+<text x="1018.0" y="513" text-anchor="middle" fill="#79c0ff" font-size="9.1" font-weight="700" >mac_unit.v (2-stage)</text>
+<text x="1018.0" y="528" text-anchor="middle" fill="#c9d1d9" font-size="8.3" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">8b×8b → 16b reg → 32b acc</text>
+<text x="1018.0" y="542" text-anchor="middle" fill="#8b949e" font-size="8.3" font-weight="400" >+ 32b bias  (own FSM)</text>
+<rect x="952" y="559" width="132" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-width="0.9"/>
+<text x="1018.0" y="573" text-anchor="middle" fill="#d29922" font-size="8.9" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1,331 cycles</text>
+<line x1="1096" y1="513" x2="1134" y2="513" stroke="#58a6ff" stroke-width="2.0" marker-end="url(#arrBlue)"/>
+<text x="1115" y="504" text-anchor="middle" fill="#c9d1d9" font-size="7.6" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10×32b</text>
+<rect x="1136" y="452" width="116" height="122" rx="9" fill="#2a1b12" stroke="#f0883e" stroke-width="1.8"/>
+<text x="1194.0" y="479" text-anchor="middle" fill="#ffa657" font-size="12.2" font-weight="700" >Argmax</text>
+<text x="1194.0" y="496" text-anchor="middle" fill="#c9d1d9" font-size="9.0" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">argmax.v</text>
+<line x1="1148" y1="506" x2="1240" y2="506" stroke="#5c341d" stroke-width="0.9"/>
+<text x="1194.0" y="526" text-anchor="middle" fill="#e6edf3" font-size="9.1" font-weight="400" >10-way signed</text>
+<text x="1194.0" y="541" text-anchor="middle" fill="#e6edf3" font-size="9.1" font-weight="400" >comparator</text>
+<text x="1194.0" y="561" text-anchor="middle" fill="#ffd33d" font-size="8.4" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">pred_digit[3:0]</text>
+<path d="M 284 783 L 302 783 L 302 513 L 338 513" fill="none" stroke="#3fb950" stroke-width="2.3" marker-end="url(#arrGreen)"/>
+<rect x="289" y="640" width="26" height="60" rx="4" fill="#0d1117" stroke="#2ea043" stroke-width="0.9"/>
+<text x="302" y="670" text-anchor="middle" fill="#7ee787" font-size="8.0" font-weight="700" transform="rotate(-90 302 670)" font-family="ui-monospace, monospace">784×8b</text>
+<path d="M 284 606 L 378 606 L 378 590" fill="none" stroke="#58a6ff" stroke-width="1.7" marker-end="url(#arrBlue)"/>
+<rect x="316" y="598" width="56" height="15" rx="3" fill="#0c1118" stroke="#388bfd" stroke-width="0.8"/>
+<text x="344" y="609" text-anchor="middle" fill="#79c0ff" font-size="7.8" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">nn_start</text>
+<path d="M 492 590 L 492 606 L 690 606 L 690 590" fill="none" stroke="#d29922" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrGold)"/>
+<rect x="550" y="598" width="82" height="15" rx="3" fill="#0c1118" stroke="#d29922" stroke-width="0.8"/>
+<text x="591" y="609" text-anchor="middle" fill="#e3b341" font-size="7.6" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">l0_done→start</text>
+<path d="M 786 590 L 786 606 L 976 606 L 976 590" fill="none" stroke="#d29922" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrGold)"/>
+<rect x="840" y="598" width="82" height="15" rx="3" fill="#0c1118" stroke="#d29922" stroke-width="0.8"/>
+<text x="881" y="609" text-anchor="middle" fill="#e3b341" font-size="7.6" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">l1_done→start</text>
+<path d="M 1066 590 L 1066 606 L 1194 606" fill="none" stroke="#d29922" stroke-width="1.5" stroke-dasharray="3,2"/>
+<rect x="1098" y="598" width="52" height="15" rx="3" fill="#0c1118" stroke="#d29922" stroke-width="0.8"/>
+<text x="1124" y="609" text-anchor="middle" fill="#e3b341" font-size="7.6" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">l2_done</text>
+<path d="M 1194 574 L 1194 710 L 236 710 L 236 702" fill="none" stroke="#f0883e" stroke-width="1.9" marker-end="url(#arrAmber)"/>
+<rect x="828" y="701" width="258" height="17" rx="4" fill="#0d1117" stroke="#f0883e" stroke-width="0.9"/>
+<text x="957" y="713" text-anchor="middle" fill="#ffa657" font-size="8.4" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">nn_predicted_digit[3:0] &amp; l2_done → AXI RO</text>
+<rect x="338" y="624" width="914" height="62" rx="8" fill="#121822" stroke="#30363d" stroke-width="1.2"/>
+<text x="354" y="642" text-anchor="start" fill="#a5d6ff" font-size="9.6" font-weight="700" >Per-Layer 8-State FSM  (inside each fc_layer.v instance — start_latch protected)</text>
+<text x="1240" y="642" text-anchor="end" fill="#8b949e" font-size="8.4" font-weight="400" >2 cycles/MAC (RD_BUF+RD_WAIT)  ·  Loop RD_BUF↔RD_WAIT</text>
+<rect x="354" y="651" width="62" height="22" rx="4" fill="#1c2128" stroke="#6e7681" stroke-width="1.0"/><text x="385.0" y="665.3" text-anchor="middle" fill="#c9d1d9" font-size="9.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">IDLE</text>
+<line x1="417" y1="662" x2="434" y2="662" stroke="#6e7681" stroke-width="1.3" marker-end="url(#arrGray)"/>
+<rect x="436" y="651" width="80" height="22" rx="4" fill="#1c2128" stroke="#6e7681" stroke-width="1.0"/><text x="476.0" y="665.3" text-anchor="middle" fill="#c9d1d9" font-size="9.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RST_MAC</text>
+<line x1="517" y1="662" x2="534" y2="662" stroke="#6e7681" stroke-width="1.3" marker-end="url(#arrGray)"/>
+<rect x="536" y="651" width="82" height="22" rx="4" fill="#162030" stroke="#388bfd" stroke-width="1.0"/><text x="577.0" y="665.3" text-anchor="middle" fill="#79c0ff" font-size="9.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RD_ADDR</text>
+<line x1="619" y1="662" x2="636" y2="662" stroke="#6e7681" stroke-width="1.3" marker-end="url(#arrGray)"/>
+<rect x="638" y="651" width="84" height="22" rx="4" fill="#0f2318" stroke="#3fb950" stroke-width="1.0"/><text x="680.0" y="665.3" text-anchor="middle" fill="#7ee787" font-size="9.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RD_BUF*</text>
+<line x1="723" y1="662" x2="740" y2="662" stroke="#6e7681" stroke-width="1.3" marker-end="url(#arrGray)"/>
+<rect x="742" y="651" width="82" height="22" rx="4" fill="#162030" stroke="#388bfd" stroke-width="1.0"/><text x="783.0" y="665.3" text-anchor="middle" fill="#79c0ff" font-size="9.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RD_WAIT</text>
+<line x1="825" y1="662" x2="842" y2="662" stroke="#6e7681" stroke-width="1.3" marker-end="url(#arrGray)"/>
+<rect x="844" y="651" width="86" height="22" rx="4" fill="#2a1b12" stroke="#f0883e" stroke-width="1.0"/><text x="887.0" y="665.3" text-anchor="middle" fill="#ffa657" font-size="9.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">DRAIN×2</text>
+<line x1="931" y1="662" x2="948" y2="662" stroke="#6e7681" stroke-width="1.3" marker-end="url(#arrGray)"/>
+<rect x="950" y="651" width="68" height="22" rx="4" fill="#1c172b" stroke="#8957e5" stroke-width="1.0"/><text x="984.0" y="665.3" text-anchor="middle" fill="#d2a8ff" font-size="9.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">SAVE</text>
+<line x1="1019" y1="662" x2="1036" y2="662" stroke="#6e7681" stroke-width="1.3" marker-end="url(#arrGray)"/>
+<rect x="1038" y="651" width="72" height="22" rx="4" fill="#0f2318" stroke="#3fb950" stroke-width="1.0"/><text x="1074.0" y="665.3" text-anchor="middle" fill="#7ee787" font-size="9.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">FINISH</text>
+<text x="1240" y="666" text-anchor="end" fill="#3fb950" font-size="8.4" font-weight="600" >*1-clk BRAM fix</text>
+<rect x="318" y="724" width="954" height="118" rx="9" fill="#11161d" stroke="#21262d" stroke-width="1.2"/>
+<text x="334" y="743" text-anchor="start" fill="#e6edf3" font-size="10.4" font-weight="700" >AXI4-Lite Register Map  (rtl/NN_top.v  —  Exact Word &amp; Byte Offsets, Base 0x8000_0000)</text>
+<rect x="332" y="752" width="174" height="80" rx="7" fill="#0f2117" stroke="#3fb950" stroke-width="1.3"/>
+<text x="342" y="768" text-anchor="start" fill="#3fb950" font-size="10.3" font-weight="700" >Input Pixels</text>
+<text x="497" y="768" text-anchor="end" fill="#c9d1d9" font-size="8.4" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">R/W</text>
+<line x1="340" y1="774" x2="498" y2="774" stroke="#3fb950" stroke-width="0.5"/>
+<text x="342" y="788" text-anchor="start" fill="#f0f6fc" font-size="8.6" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0x000 – 0xC3C</text>
+<text x="342" y="801" text-anchor="start" fill="#8b949e" font-size="8.0" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">words 0 – 783</text>
+<text x="342" y="814" text-anchor="start" fill="#3fb950" font-size="8.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">pixel_mem[i][7:0]</text>
+<text x="342" y="826" text-anchor="start" fill="#8b949e" font-size="7.6" font-weight="400" >28×28 quantized [0..127]</text>
+<rect x="516" y="752" width="152" height="80" rx="7" fill="#121d2d" stroke="#58a6ff" stroke-width="1.3"/>
+<text x="526" y="768" text-anchor="start" fill="#58a6ff" font-size="10.3" font-weight="700" >Control</text>
+<text x="659" y="768" text-anchor="end" fill="#c9d1d9" font-size="8.4" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">R/W</text>
+<line x1="524" y1="774" x2="660" y2="774" stroke="#58a6ff" stroke-width="0.5"/>
+<text x="526" y="788" text-anchor="start" fill="#f0f6fc" font-size="8.6" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0xC40  (w 784)</text>
+<text x="526" y="801" text-anchor="start" fill="#8b949e" font-size="8.0" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">echo: 0xC4C (w 787)</text>
+<text x="526" y="814" text-anchor="start" fill="#58a6ff" font-size="8.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">start_request[0]</text>
+<text x="526" y="826" text-anchor="start" fill="#8b949e" font-size="7.6" font-weight="400" >Rising edge starts NN</text>
+<rect x="678" y="752" width="158" height="80" rx="7" fill="#112126" stroke="#39c5cf" stroke-width="1.3"/>
+<text x="688" y="768" text-anchor="start" fill="#39c5cf" font-size="10.3" font-weight="700" >Status</text>
+<text x="827" y="768" text-anchor="end" fill="#c9d1d9" font-size="8.4" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RO</text>
+<line x1="686" y1="774" x2="828" y2="774" stroke="#39c5cf" stroke-width="0.5"/>
+<text x="688" y="788" text-anchor="start" fill="#f0f6fc" font-size="8.6" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0xC48  (w 786)</text>
+<text x="688" y="801" text-anchor="start" fill="#8b949e" font-size="8.0" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">alias: 0xC70 (w 796)</text>
+<text x="688" y="814" text-anchor="start" fill="#39c5cf" font-size="8.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">done_latch[0] (sticky)</text>
+<text x="688" y="826" text-anchor="start" fill="#8b949e" font-size="7.6" font-weight="400" >Cleared on next nn_start</text>
+<rect x="846" y="752" width="160" height="80" rx="7" fill="#281a12" stroke="#f0883e" stroke-width="1.3"/>
+<text x="856" y="768" text-anchor="start" fill="#f0883e" font-size="10.3" font-weight="700" >Output</text>
+<text x="997" y="768" text-anchor="end" fill="#c9d1d9" font-size="8.4" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RO</text>
+<line x1="854" y1="774" x2="998" y2="774" stroke="#f0883e" stroke-width="0.5"/>
+<text x="856" y="788" text-anchor="start" fill="#f0f6fc" font-size="8.6" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0xC44  (w 785)</text>
+<text x="856" y="801" text-anchor="start" fill="#8b949e" font-size="8.0" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">alias: 0xC80 (w 800)</text>
+<text x="856" y="814" text-anchor="start" fill="#f0883e" font-size="8.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">nn_predicted_digit[3:0]</text>
+<text x="856" y="826" text-anchor="start" fill="#8b949e" font-size="7.6" font-weight="400" >Class 0–9 via S_AXI_RDATA</text>
+<rect x="1016" y="752" width="242" height="80" rx="7" fill="#1c162b" stroke="#bc8cff" stroke-width="1.3"/>
+<text x="1026" y="768" text-anchor="start" fill="#bc8cff" font-size="10.3" font-weight="700" >Debug Probes</text>
+<text x="1249" y="768" text-anchor="end" fill="#c9d1d9" font-size="8.4" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RO</text>
+<line x1="1024" y1="774" x2="1250" y2="774" stroke="#bc8cff" stroke-width="0.5"/>
+<text x="1026" y="788" text-anchor="start" fill="#f0f6fc" font-size="8.6" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0xC50 – 0xC64</text>
+<text x="1026" y="801" text-anchor="start" fill="#8b949e" font-size="8.0" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">aliases: 0xC90/CA0/CB0</text>
+<text x="1026" y="814" text-anchor="start" fill="#bc8cff" font-size="8.2" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">pix0, pix100, start_cnt</text>
+<text x="1026" y="826" text-anchor="start" fill="#8b949e" font-size="7.6" font-weight="400" >last_waddr/wdata, w_cnt</text>
+<rect x="42" y="874" width="14" height="14" rx="3" fill="#1c172b" stroke="#8957e5" stroke-width="1.4"/>
+<text x="62" y="885" text-anchor="start" fill="#c9d1d9" font-size="10.5" font-weight="500" >PS / 128-bit Interconnect</text>
+<rect x="256" y="874" width="14" height="14" rx="3" fill="#132136" stroke="#58a6ff" stroke-width="1.4"/>
+<text x="276" y="885" text-anchor="start" fill="#c9d1d9" font-size="10.5" font-weight="500" >Control / AXI4-Lite / FC Datapath</text>
+<rect x="524" y="874" width="14" height="14" rx="3" fill="#0f2318" stroke="#3fb950" stroke-width="1.4"/>
+<text x="544" y="885" text-anchor="start" fill="#c9d1d9" font-size="10.5" font-weight="500" >On-Chip BRAM ROM / Pixel Buffer</text>
+<rect x="782" y="874" width="14" height="14" rx="3" fill="#2a1b12" stroke="#f0883e" stroke-width="1.4"/>
+<text x="802" y="885" text-anchor="start" fill="#c9d1d9" font-size="10.5" font-weight="500" >ReLU + Shift / Argmax Output</text>
+<rect x="1028" y="874" width="14" height="14" rx="3" fill="#112126" stroke="#39c5cf" stroke-width="1.4"/>
+<text x="1048" y="885" text-anchor="start" fill="#c9d1d9" font-size="10.5" font-weight="500" >Clock / Reset Domain</text>
+<text x="660.0" y="914" text-anchor="middle" fill="#6e7681" font-size="10.2" font-weight="400" >Fig. 1. Verified RTL &amp; SoC architecture (design_1_wrapper)  ·  Vivado 2026.1 Post-Route: 11,519 LUTs (9.84%), 12,505 FFs (5.34%), 28.5 BRAM (19.79%), 1 DSP48E2, 0 routing errors.</text>
+</svg>
