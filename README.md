@@ -303,10 +303,7 @@ Final Year B.Tech Capstone Project — **Department of Electronics & Telecommuni
 | **Yash Kate** | `23104B0035` | — |
 | **Manas Hardikar** | `23104B0072` | — |
 
-### Faculty Guidance & Support
+### Faculty Guidance
 - **Project Guide:** **Prof. Dr. Ganesh Raghtate** — guidance on quantized neural network arithmetic, custom RTL datapath design, AXI4-Lite interfacing, and FPGA bring-up.
-- **Head of Department (EXTC):** **Dr. Girish Gidaye** — academic support and FPGA development laboratory facilities.
-- **Principal:** **Dr. Sangeeta Joshi** — institutional support and encouragement for hardware research.
-- **Laboratory Assistant:** **Mr. Kiran Hemale** — hardware components, FPGA boards, and lab support.
 
 Special thanks to **Vivek Kurle** for providing the YOLOv8 license plate detector weights used in the follow-on ANPR software prototype (`extensions/anpr_prototype/`), and to **AMD-Xilinx** and the open-source ML/hardware communities for Vivado, PYNQ, and MNIST.
