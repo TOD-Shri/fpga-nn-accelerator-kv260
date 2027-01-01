@@ -305,5 +305,3 @@ Final Year B.Tech Capstone Project — **Department of Electronics & Telecommuni
 
 ### Faculty Guidance
 - **Project Guide:** **Prof. Dr. Ganesh Raghtate** — guidance on quantized neural network arithmetic, custom RTL datapath design, AXI4-Lite interfacing, and FPGA bring-up.
-
-Special thanks to **Vivek Kurle** for providing the YOLOv8 license plate detector weights used in the follow-on ANPR software prototype (`extensions/anpr_prototype/`), and to **AMD-Xilinx** and the open-source ML/hardware communities for Vivado, PYNQ, and MNIST.
