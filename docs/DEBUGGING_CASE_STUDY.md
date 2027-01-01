@@ -33,6 +33,11 @@ Word 4 (byte 0x010) wrote 0xA0000404 -> captured data=0xA0000404  PASS
 
 Only addresses aligned to **16 bytes** (`ADDR[3:2] == 00`) arrived intact. Every write to offsets `+4`, `+8`, and `+12` delivered `0x00000000`.
 
+<p align="center">
+  <img src="images/outputs/debug_before_fix_pred8.png" alt="Before 128-bit AXI SmartConnect fix: Kria KV260 batch gallery predicting Digit 8 for d1, d3, d4, d7, d9" width="640"><br>
+  <sub><b>Actual pre-fix hardware output:</b> With 75% of pixels zeroed by dropped AXI byte lanes, digits <code>1, 3, 4, 7, 9</code> collapsed to <code>Pred: 8</code> (highest positive bias).</sub>
+</p>
+
 ### Root Cause
 1. In the Zynq UltraScale+ PS (`zynq_ultra_ps_e_0`), the Cortex-A53 AXI master path operates natively across 128 bits (four 32-bit byte lanes mapped by `ADDR[3:2]`).
 2. `PSU__MAXIGP2__DATA_WIDTH` had been set to `32`, causing AXI SmartConnect (`axi_smc`) to operate without an active 128→32 dynamic byte-lane steering downsizer — effectively sampling only lane 0 (`[31:0]`).

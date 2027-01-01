@@ -46,12 +46,12 @@ Measured on physical **Kria KV260** silicon via [`sw/benchmark_mnist_hardware.py
 | :--- | :---: | :---: | :---: |
 | **FPGA Part** | `xc7z020-1clg400c` | `xck26-sfvc784-2LV-c` | **`xck26-sfvc784-2LV-c`** |
 | **Quantization / Training** | 8-bit PTQ | PyTorch STE QAT (bit-exact) | **PyTorch STE QAT (bit-exact)** |
-| **Classification Accuracy** | 93.0% *(reported)* | 97.40% (974 / 1,000) | **97.73% (9,773 / 10,000)** |
-| **Compute Latency (mean)** | 8.800 ms | 2.198 ms (σ = 0.001 ms) | **2.198 ms (min 2.197, max 2.251, σ = 0.001 ms)** |
+| **Classification Accuracy** | 94.84% *(Black Book; 93.0% v1)* | 97.40% (974 / 1,000) | **97.73% (9,773 / 10,000)** *(FP32 ref: 97.79%)* |
+| **Compute Latency (mean)** | 8.800 ms *(~25 MHz)* | 2.198 ms (σ = 0.001 ms) | **2.198 ms (min 2.197, max 2.251, σ = 0.001 ms)** |
 | **End-to-End Throughput** | ~113.6 FPS *(1/latency)* | 257.8 FPS | **263.5 FPS** *(37.94 s incl. 784-px Python MMIO writes)* |
-| **Board Power (INA260)** | ~2.0–2.5 W *(est.)* | 3.368 W | **3.333 W (3,332.6 mW)** |
+| **Power (INA260 / Vivado)** | 1.693 W *(Vivado)* / ~2.5 W *(est.)* | 3.368 W *(INA260)* | **3.333 W *(INA260)*** / `2.725 W` *(Vivado)* |
 | **Energy / Inference** | ~22.0 mJ *(est.)* | 7.404 mJ | **7.326 mJ** |
-| **Die Temperature (AMS)** | — | 33.4 °C | **33.3 °C** *(headless, passive)* |
+| **Die Temperature** | 44.5 °C *(Vivado Tj)* | 33.4 °C *(AMS)* | **33.3 °C *(AMS, headless passive)*** |
 
 *(Pre-QAT hardware deployment scored 89.20%–91.40% on 10k MNIST; QAT retraining matched to exact `>>> 9` / `>>> 8` RTL bit-shifts closed the gap to **97.73%**.)*
 
@@ -62,6 +62,51 @@ Measured on physical **Kria KV260** silicon via [`sw/benchmark_mnist_hardware.py
 <p align="center">
   <img src="docs/images/per_class_metrics_10k.svg" alt="Per-Class Precision Recall F1 on 10,000 MNIST" width="740">
 </p>
+
+---
+
+## Live Hardware Output Gallery
+
+Real captures from physical **AMD Kria KV260** and **Digilent PYNQ-Z2** hardware running the deployed Verilog accelerator:
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/kria_kv260_live_digit9.png" alt="Kria KV260 live camera predicting Digit 9 in 2.29 ms at 3.34 W" width="440"><br>
+      <sub><b>Kria KV260 Live Camera — Digit 9</b><br>2.29 ms · DONE = 1 · 3.34 W (INA260) · 784 BRAM words</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/kria_kv260_live_digit8.png" alt="Kria KV260 live camera predicting Digit 8 in 2.29 ms at 3.34 W" width="440"><br>
+      <sub><b>Kria KV260 Live Camera — Digit 8</b><br>2.29 ms · DONE = 1 · 3.34 W (INA260) · 14.8 stream FPS</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/pynq_z2_live_digit9.png" alt="PYNQ-Z2 live camera predicting Digit 9" width="440"><br>
+      <sub><b>PYNQ-Z2 Baseline Live Camera — Digit 9</b><br>AXI GP0 @ 0x40000000 · DONE = 1 · Zynq-7020 (28 nm)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/kria_kv260_jupyter_cm_10k.png" alt="Kria KV260 Jupyter 10,000-sample Confusion Matrix" width="440"><br>
+      <sub><b>Kria KV260 Jupyter Output — 10,000 MNIST</b><br>97.73% accuracy (9,773 / 10,000) directly from board</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>Dataset Samples &amp; PyTorch Training Curves (click to expand)</b></summary>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/mnist_dataset_grid.png" alt="MNIST 28x28 grayscale samples" width="400"><br>
+      <sub>Sample 28×28 grayscale MNIST inputs (digits 0–9)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/mnist_training_curves.png" alt="PyTorch training and validation accuracy/loss curves" width="400"><br>
+      <sub>Training &amp; validation accuracy / loss curves (15 epochs)</sub>
+    </td>
+  </tr>
+</table>
+</details>
 
 ---
 
@@ -82,6 +127,63 @@ All figures extracted directly from the checked-in Vivado implementation reports
 | **Routing Errors** | **0** (`21,010 / 21,010` routable nets) | `design_1_wrapper_route_status.rpt` |
 | **Timing (`clk_pl_0` @ 40 ns / 25 MHz)** | `WNS = +28.151 ns`, `WHS = +0.008 ns`, `WPWS = +18.500 ns`, **0 failing endpoints** (`37,615` total) | `design_1_wrapper_timing_summary_routed.rpt` |
 | **Estimated On-Chip Power** | `2.725 W` (`2.413 W` PS8, `0.301 W` PL static, **`0.011 W` PL dynamic**), `31.3 °C` Tj | `design_1_wrapper_power_routed.rpt` |
+
+<details>
+<summary><b>Vivado Screenshots: Block Designs, Floorplans, Timing, Power, Waveform &amp; DRC (click to expand)</b></summary>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/kria_kv260_block_design.png" alt="Kria KV260 Vivado Block Design" width="430"><br>
+      <sub><b>Kria KV260 Block Design</b> (<code>zynq_ultra_ps_e_0</code> + <code>axi_smc</code> + <code>NN_top_0</code>)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/pynq_z2_block_design.png" alt="PYNQ-Z2 Vivado Block Design" width="430"><br>
+      <sub><b>PYNQ-Z2 Block Design</b> (<code>processing_system7_0</code> + <code>NN_top_0</code>)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/vivado_floorplan_kv260.png" alt="Kria KV260 routed device floorplan" width="430"><br>
+      <sub><b>Routed Device Floorplan — Kria KV260 (<code>xck26</code>)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/vivado_floorplan_pynq_z2.png" alt="PYNQ-Z2 routed device floorplan" width="430"><br>
+      <sub><b>Routed Device Floorplan — PYNQ-Z2 (<code>xc7z020</code>)</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/vivado_timing_kv260.png" alt="Kria KV260 Vivado timing summary" width="430"><br>
+      <sub><b>KV260 Timing Summary:</b> WNS +28.151 ns · WHS +0.008 ns · 0 failing / 37,615</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/vivado_timing_pynq_z2.png" alt="PYNQ-Z2 Vivado timing summary" width="430"><br>
+      <sub><b>PYNQ-Z2 Timing Summary:</b> WNS +14.341 ns · WHS +0.064 ns · 0 failing / 33,791</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/vivado_power_kv260.png" alt="Kria KV260 Vivado power report" width="430"><br>
+      <sub><b>KV260 Power Summary:</b> 2.725 W on-chip (Tj 31.3 °C)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/vivado_power_pynq_z2.png" alt="PYNQ-Z2 Vivado power report" width="430"><br>
+      <sub><b>PYNQ-Z2 Power Summary:</b> 1.693 W on-chip (Tj 44.5 °C)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/vivado_xsim_waveform_axi.png" alt="Vivado XSim AXI4-Lite write waveform" width="430"><br>
+      <sub><b>Vivado XSim Waveform:</b> AXI4-Lite sequential word writes</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/outputs/vivado_drc_pynq_z2.png" alt="Vivado DRC check passed with no violations" width="430"><br>
+      <sub><b>Vivado DRC Check:</b> No Violations Found</sub>
+    </td>
+  </tr>
+</table>
+</details>
 
 ---
 
@@ -128,11 +230,12 @@ fpga-nn-accelerator-kv260/
 ├── vivado/                      # Vivado 2026.1 TCL build scripts, DTBO (.dts), bootgen (.bif), shell.json
 ├── weights/                     # Golden QAT int8/int32 weights (.coe for BRAM, .mem for simulation)
 ├── training/                    # PyTorch STE Quantization-Aware Training scripts matching RTL shifts
-├── sw/                          # Zero-copy /dev/uio4 Python driver, OpenCV pipeline, 10k benchmark, CLI
-│   └── c_diag/                  # Bare-metal C MMIO prober (test_16.c) with ARM dmb sy barriers
-├── extensions/anpr_prototype/   # Follow-on 36-class ANPR software prototype & exported .coe weights
+├── sw/                          # Zero-copy /dev/uio4 Python driver, web GUI, OpenCV, 10k benchmark
+│   ├── c_diag/                  # Bare-metal C MMIO prober (test_16.c) with ARM dmb sy barriers
+│   └── pynq_z2/                 # Digilent PYNQ-Z2 overlay, web GUI & digit test scripts
+├── extensions/anpr_prototype/   # Follow-on 36-class ANPR software prototype, images & .coe weights
 ├── results/                     # Raw benchmark_results.json + Vivado post-route .rpt files
-└── docs/                        # Architecture deep dive, debugging case study, PYNQ history, diagrams
+└── docs/                        # Architecture deep dive, debugging case study, PYNQ history, galleries
 ```
 
 ---
@@ -187,8 +290,23 @@ sudo python3 sw/benchmark_mnist_hardware.py
 
 ---
 
-## Author
+## Project Team & Acknowledgements
 
-**Shrikrushna Sonone** — B.E. Electronics & Telecommunication Engineering, Vidyalankar Institute of Technology, Mumbai (2023–2026)  
-Focused on **RTL Design, FPGA Acceleration, SoC Integration & VLSI**.  
-GitHub: [@TOD-Shri](https://github.com/TOD-Shri)
+Final Year B.Tech Capstone Project — **Department of Electronics & Telecommunication Engineering**,  
+**Vidyalankar Institute of Technology (VIT)**, Wadala (E), Mumbai – 400037 *(University of Mumbai, Academic Year 2026–27)*.
+
+### Project Team
+| Member | Roll No. | GitHub |
+| :--- | :---: | :--- |
+| **Shrikrushna Sonone** | `23104B0041` | [@TOD-Shri](https://github.com/TOD-Shri) |
+| **Vivek Kurle** | `23104B0051` | — |
+| **Yash Kate** | `23104B0035` | — |
+| **Manas Hardikar** | `23104B0072` | — |
+
+### Faculty Guidance & Support
+- **Project Guide:** **Prof. Dr. Ganesh Raghtate** — guidance on quantized neural network arithmetic, custom RTL datapath design, AXI4-Lite interfacing, and FPGA bring-up.
+- **Head of Department (EXTC):** **Dr. Girish Gidaye** — academic support and FPGA development laboratory facilities.
+- **Principal:** **Dr. Sangeeta Joshi** — institutional support and encouragement for hardware research.
+- **Laboratory Assistant:** **Mr. Kiran Hemale** — hardware components, FPGA boards, and lab support.
+
+Special thanks to **Vivek Kurle** for providing the YOLOv8 license plate detector weights used in the follow-on ANPR software prototype (`extensions/anpr_prototype/`), and to **AMD-Xilinx** and the open-source ML/hardware communities for Vivado, PYNQ, and MNIST.
